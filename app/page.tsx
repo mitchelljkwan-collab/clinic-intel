@@ -1,65 +1,99 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+const modules = [
+  {
+    href: "/ads",
+    title: "Ad Spy",
+    icon: "📡",
+    description:
+      "Search Facebook's Ad Library for competitor ads in your market. Track what treatments they're promoting and how they're positioning their offers.",
+    cta: "Open Ad Spy",
+    color: "from-emerald-900/40 to-zinc-900",
+  },
+  {
+    href: "/trends",
+    title: "Trend Watch",
+    icon: "📈",
+    description:
+      "See real-time Google search interest for key aesthetics treatments across Perth and WA. Spot rising demand before your competitors do.",
+    cta: "View Trends",
+    color: "from-sky-900/40 to-zinc-900",
+  },
+  {
+    href: "/competitors",
+    title: "Competitor Monitor",
+    icon: "🔍",
+    description:
+      "Keep tabs on clinics in your space. Quickly jump to their ad activity, search trends, and public Facebook ad profiles in one click.",
+    cta: "Track Competitors",
+    color: "from-violet-900/40 to-zinc-900",
+  },
+  {
+    href: "/ads",
+    title: "Signal Feed",
+    icon: "⚡",
+    description:
+      "Coming soon — a unified feed combining ad activity, trending searches, and competitor moves into one daily intelligence digest.",
+    cta: "Coming soon",
+    color: "from-zinc-800/60 to-zinc-900",
+    disabled: true,
+  },
+];
+
+export default function DashboardPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="max-w-5xl mx-auto px-6 py-12">
+      <div className="mb-12">
+        <h1 className="text-4xl font-bold text-zinc-100 tracking-tight mb-3">
+          Clinic Intelligence
+        </h1>
+        <p className="text-lg text-zinc-400 max-w-2xl">
+          Market intelligence for aesthetics clinic owners in Western Australia.
+          Track competitors, monitor ad activity, and spot treatment trends
+          before they peak.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {modules.map((mod) => (
+          <div
+            key={mod.title}
+            className={`relative rounded-xl border border-zinc-800 bg-gradient-to-br ${mod.color} p-6 flex flex-col gap-4 ${mod.disabled ? "opacity-60" : ""}`}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            <div className="flex items-center gap-3">
+              <span className="text-2xl">{mod.icon}</span>
+              <h2 className="text-xl font-semibold text-zinc-100">
+                {mod.title}
+              </h2>
+            </div>
+            <p className="text-zinc-400 text-sm leading-relaxed flex-1">
+              {mod.description}
+            </p>
+            {mod.disabled ? (
+              <span className="inline-block text-sm text-zinc-500 font-medium">
+                {mod.cta}
+              </span>
+            ) : (
+              <Link
+                href={mod.href}
+                className="inline-block self-start rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm px-4 py-2 transition-colors"
+              >
+                {mod.cta} →
+              </Link>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-12 rounded-xl border border-zinc-800 bg-zinc-900 p-6">
+        <h3 className="text-zinc-300 font-semibold mb-2">About this tool</h3>
+        <p className="text-zinc-500 text-sm leading-relaxed">
+          Clinic Intel pulls public data from the Facebook Ad Library and Google
+          Trends to give aesthetics clinic owners a competitive edge. No logins
+          or sign-ups required for core features — Meta Ad data requires a
+          free Facebook Developer access token to activate live results.
+        </p>
+      </div>
     </div>
   );
 }
